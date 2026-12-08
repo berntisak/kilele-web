@@ -19,7 +19,7 @@
     "jsdom": "^31.0.1",
     "lightningcss": "^1.33.0",
     "prettier": "^3.10.1",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.6"
   },
   "dependencies": {
     "@11ty/eleventy-img": "^7.1.1",
