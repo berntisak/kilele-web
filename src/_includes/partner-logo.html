@@ -2,10 +2,18 @@
    Expects a variable called `partner`. #}
 {% if partner.url %}
 <a class="partner-logo" href="{{ partner.url }}" target="_blank" rel="noopener noreferrer">
+    {% if partner.logo %}
     <img src="{{ partner.logo }}" alt="{{ partner.name }}" loading="lazy">
+    {% else %}
+    {{ partner.name }}
+    {% endif %}
 </a>
 {% else %}
 <span class="partner-logo">
+    {% if partner.logo %}
     <img src="{{ partner.logo }}" alt="{{ partner.name }}" loading="lazy">
+    {% else %}
+    {{ partner.name }}
+    {% endif %}
 </span>
 {% endif %}

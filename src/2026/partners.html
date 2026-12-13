@@ -1,0 +1,13 @@
+---
+layout: layouts/site.html
+pageName: partners
+headerContext: Archive 2026
+title: Partners 2026
+description: "Official partners of Kilele 2026"
+partnersSection: none
+partnersYear: 2026
+partnersStatus: Archived
+permalink: /2026/partners/
+---
+{% set activePartners = partnersByYear | partnersForYear(partnersYear) %}
+{% include "partners-register.html" %}

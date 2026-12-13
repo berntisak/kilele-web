@@ -62,6 +62,12 @@ module.exports = function(eleventyConfig) {
     eleventyConfig.addFilter("postDate", (dateObj) => {
         return DateTime.fromISO(dateObj).toLocaleString(DateTime.DATE_MED);
     });
+    eleventyConfig.addFilter("partnersForYear", (partners, year) => {
+        if (!Object.hasOwn(partners, year)) {
+            throw new Error(`No festival edition found for ${year}`);
+        }
+        return partners[year];
+    });
 
     // Image shorthand functions
     //eleventyConfig.addNunjucksAsyncFilter("image", imageShortcode);
