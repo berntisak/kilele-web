@@ -1,0 +1,29 @@
+<section class="section partners-page">
+    <header class="partners-page__head">
+        <dl class="stats-bar">
+            <div><dt>Register</dt><dd>Partners, Kilele {{ partnersYear }}</dd></div>
+            <div><dt>Partners</dt><dd>{{ activePartners | length }}</dd></div>
+            <div><dt>Groups</dt><dd>{{ activePartners | groupby("group") | length }}</dd></div>
+            <div><dt>Status</dt><dd>{{ partnersStatus }}</dd></div>
+        </dl>
+        <h1 class="page-title">{{ title }}</h1>
+        <div class="pipe"></div>
+    </header>
+
+    {% set groupNames = { main: "Main partners", tech: "Tech partners", other: "Other partners" } %}
+
+    {% set groups = activePartners | groupby("group") %}
+    {% for group in ["main", "tech", "other"] %}
+    {% set members = groups[group] %}
+    {% if members | length %}
+    <div class="partners-page__group">
+        <h2 class="partners-page__group-name">{{ groupNames[group] }} <span class="meta">{{ members | length }}</span></h2>
+        <ul class="partners-page__wall" role="list">
+            {% for partner in members %}
+            <li>{% include "partner-logo.html" %}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    {% endfor %}
+</section>

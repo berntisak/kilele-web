@@ -48,6 +48,7 @@
     </div>
 
     {% if partnersSection != "none" %}
+    {% set activePartners = partnersByYear | partnersForYear(edition.year) %}
     {% set mainPartners = (activePartners | groupby("group")).main %}
     <section class="section partners">
         <header class="section-head{{ ' section-head--small' if partnersSection != 'large' }}">
@@ -57,9 +58,11 @@
             {% for partner in mainPartners %}
             <li>{% include "partner-logo.html" %}</li>
             {% endfor %}
+            {% if (activePartners | length) > (mainPartners | length) %}
             <li class="partners__more">
                 <a class="section-head__link" href="/about/partners/">And {{ (activePartners | length) - (mainPartners | length) }} more partners <span aria-hidden="true">→</span></a>
             </li>
+            {% endif %}
         </ul>
     </section>
     {% endif %}
