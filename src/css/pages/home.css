@@ -53,7 +53,7 @@
         top: 50%;
         height: calc(var(--pipe-width) * 40 / 9.89);
         translate: 0 -50%;
-        background: url("/assets/pipes/pipe-segment.svg") left center / auto 100% repeat-x;
+        background: url("/assets/2027/pipes/pipe-segment.svg") left center / auto 100% repeat-x;
     }
 
     /*
@@ -85,7 +85,7 @@
         width: var(--pipe-width);
         height: var(--drop-length);
         translate: -50% 0;
-        background: url("/assets/pipes/pipe-segment-vertical.svg") center top / calc(100% * 40 / 9.89) auto repeat-y;
+        background: url("/assets/2027/pipes/pipe-segment-vertical.svg") center top / calc(100% * 40 / 9.89) auto repeat-y;
 
         /* The tee where the drop leaves the header pipe. */
         &::before {
@@ -96,7 +96,7 @@
             width: calc(var(--pipe-width) * 39.12 / 9.89);
             aspect-ratio: 39.12 / 42.82;
             translate: -50% -50%;
-            background: url("/assets/pipes/pipe-joint.svg") center / contain no-repeat;
+            background: url("/assets/2027/pipes/pipe-joint.svg") center / contain no-repeat;
         }
 
         @media (--medium) {
@@ -166,7 +166,7 @@
             aspect-ratio: 39.12 / 42.82;
             translate: -50% -50%;
             content: "";
-            background: url("/assets/pipes/pipe-joint.svg") center / contain no-repeat;
+            background: url("/assets/2027/pipes/pipe-joint.svg") center / contain no-repeat;
         }
 
         /* Desktop (900px up): centred under the drop's end (--drop-length, set on .edition-title), 75vw across, with an arrow, and no stub or tee. */
@@ -204,7 +204,7 @@
         width: calc(var(--pipe-width) * 39.12 / 9.89);
         aspect-ratio: 39.12 / 42.82;
         translate: -50% -50%;
-        background: url("/assets/pipes/pipe-joint.svg") center / contain no-repeat;
+        background: url("/assets/2027/pipes/pipe-joint.svg") center / contain no-repeat;
     }
 
     /* The logo's joint sits right on the logo's edge. */
@@ -231,7 +231,7 @@
         right: calc(var(--gutter) / 2);
         width: var(--pipe-width);
         height: var(--corner-length);
-        background: url("/assets/pipes/pipe-segment-vertical.svg") center top / calc(100% * 40 / 9.89) auto repeat-y;
+        background: url("/assets/2027/pipes/pipe-segment-vertical.svg") center top / calc(100% * 40 / 9.89) auto repeat-y;
 
         @media (--small) {
             height: 100vh;
@@ -422,7 +422,7 @@
             bottom: 0;
             right: calc(var(--gutter) / 2);
             width: var(--pipe-width);
-            background: url("/assets/pipes/pipe-segment-vertical.svg") center top / calc(100% * 40 / 9.89) auto repeat-y;
+            background: url("/assets/2027/pipes/pipe-segment-vertical.svg") center top / calc(100% * 40 / 9.89) auto repeat-y;
 
             /* The pipe only runs down the margin from 600px; on phones corner 1 ends in a valve instead. */
             @media (--small) {
@@ -481,7 +481,7 @@
             right: calc(var(--gutter) / 2);
             width: calc(var(--gutter) / 2 + 13rem);
             height: var(--pipe-width);
-            background: url("/assets/pipes/pipe-segment.svg") left center / auto calc(100% * 40 / 9.89) repeat-x;
+            background: url("/assets/2027/pipes/pipe-segment.svg") left center / auto calc(100% * 40 / 9.89) repeat-x;
         }
     }
 
@@ -628,7 +628,7 @@
             bottom: 0;
             left: calc(var(--gutter) / 2);
             width: var(--pipe-width);
-            background: url("/assets/pipes/pipe-segment-vertical.svg") center top / calc(100% * 40 / 9.89) auto repeat-y;
+            background: url("/assets/2027/pipes/pipe-segment-vertical.svg") center top / calc(100% * 40 / 9.89) auto repeat-y;
         }
     }
 
@@ -638,7 +638,7 @@
         left: calc(var(--gutter) / 2);
         right: calc(var(--gutter) / 2);
         height: var(--pipe-width);
-        background: url("/assets/pipes/pipe-segment.svg") left center / auto calc(100% * 40 / 9.89) repeat-x;
+        background: url("/assets/2027/pipes/pipe-segment.svg") left center / auto calc(100% * 40 / 9.89) repeat-x;
     }
 
     /* Fig. 3 sits under the pipe's right end, in the same figure style as Fig. 1 and 2. */
@@ -673,7 +673,7 @@
             left: calc(var(--gutter) / 2);
             width: var(--pipe-width);
             height: 100%;
-            background: url("/assets/pipes/pipe-segment-vertical.svg") center top / calc(100% * 40 / 9.89) auto repeat-y;
+            background: url("/assets/2027/pipes/pipe-segment-vertical.svg") center top / calc(100% * 40 / 9.89) auto repeat-y;
         }
     }
 
@@ -683,7 +683,7 @@
         left: calc(var(--gutter) / 2);
         width: calc(100% * 2 / 3 - var(--gutter) / 2);
         height: var(--pipe-width);
-        background: url("/assets/pipes/pipe-segment.svg") left center / auto calc(100% * 40 / 9.89) repeat-x;
+        background: url("/assets/2027/pipes/pipe-segment.svg") left center / auto calc(100% * 40 / 9.89) repeat-x;
     }
 
     /* The valve centred on the run's end. */

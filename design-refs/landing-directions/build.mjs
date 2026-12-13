@@ -1,9 +1,9 @@
 // Kilele — landing-page direction sketches (issue #138).
 // Generates the .dc.html artboards + canvas.json for the design canvas.
-// Colours are the semantic tokens from src/css/tokens.prototype.css (#136),
-// written literally so the canvas' properties panel can edit them.
-// The mark is src/assets/logos/kilele-mark.prototype.svg (#137), inlined per
-// colourway; the mobile artboards use the REDUCED-LEG variant #137 called for.
+// Colours are the prototype semantic tokens (#136), written literally so the
+// canvas' properties panel can edit them. The original browser prototype
+// assets have been removed from the site; the mark is recreated below per
+// colourway, with the reduced-leg variant for mobile artboards (#137).
 import fs from "node:fs";
 
 const T = {
