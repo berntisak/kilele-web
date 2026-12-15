@@ -1,10 +1,10 @@
 // Editable masters of the Kilele mark ("H · Downcomer", #137) for desktop
 // vector editors.
 //
-// The shipped marks in src/assets/logos/*.prototype.svg are browser-first on
-// purpose: they colour themselves from --m-ink / --m-red / --m-ground so one
-// file serves the cream and ink colourways, and they paint the knockout halo
-// with paint-order="stroke fill". Three things in that make them unopenable in
+// The original browser-first prototype marks, now removed from the site,
+// coloured themselves from --m-ink / --m-red / --m-ground and painted the
+// knockout halo with paint-order="stroke fill". Three things made them
+// difficult to open in
 // Affinity, Inkscape and GIMP:
 //
 //   1. CSS custom properties in presentation attributes. Affinity has no
@@ -26,10 +26,10 @@
 //   *.flat.svg      literal values, type still live — re-set the type here
 //   *.editable.svg  the deliverable: outlined, opens anywhere
 //
-// Geometry is identical to the shipped files. Leg coordinates live here once so
+// Geometry matches the original browser marks. Leg coordinates live here once so
 // the two cuts cannot drift.
 //
-// One deliberate difference from the shipped files: the type is anchored at an
+// One deliberate difference from the original marks: the type is anchored at an
 // explicit pen start of x=33 rather than centred with text-anchor="middle".
 // The two engines disagree about centring — CSS letter-spacing adds a space
 // after EVERY glyph including the last, and the browser counts that trailing

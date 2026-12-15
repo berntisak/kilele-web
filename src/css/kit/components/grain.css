@@ -12,7 +12,7 @@ body::after {
     position: absolute;
     inset: 0;
     z-index: 5;
-    background: url("/assets/textures/grain.png") repeat;
+    background: url("/assets/2027/textures/grain.png") repeat;
     opacity: var(--grain-opacity, 0.20);
     pointer-events: none;
 }

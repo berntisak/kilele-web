@@ -123,7 +123,7 @@ crop of the repo's existing photographic background:
 | 512² | 249.3 KB | 129.0 KB | 36.5 KB | 61.2 KB | 44.7 KB | 22.3 KB |
 | 1024² | 988.5 KB | 508.7 KB | 145.0 KB | 246.7 KB | 174.0 KB | 89.8 KB |
 
-**Real photographic content (crop of `src/assets/backgrounds/kilele_bg_2026_horiz.jpg`, greyscaled):**
+**Real photographic content (crop of `src/assets/2026/backgrounds/kilele_bg_2026_horiz.jpg`, greyscaled):**
 
 | Tile | PNG-24 | JPEG q80 | WebP q80 | AVIF q55 |
 |---|---|---|---|---|
@@ -444,7 +444,7 @@ it is text in `variables.css`, it gzips with the stylesheet, and it cannot be si
 ## Method and reproduction
 
 - **Encoding sizes** (§2): Node script using the repo's own `sharp@0.35.3`, generating a synthetic
-  grain tile and cropping `src/assets/backgrounds/kilele_bg_2026_horiz.jpg`, encoding at PNG-24 /
+  grain tile and cropping `src/assets/2026/backgrounds/kilele_bg_2026_horiz.jpg`, encoding at PNG-24 /
   PNG-8 / JPEG q80 mozjpeg / WebP q80 / WebP q65 / AVIF q50–55.
 - **Rasterisation timings** (§3): SVG data URIs carrying the filter, rasterised via
   `createImageBitmap()`, unique `seed` per run to defeat the image cache, median of 5 runs.

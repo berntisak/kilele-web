@@ -33,7 +33,6 @@ function resolveVendorScript(candidates) {
     return found;
 }
 
-//const imageShortcode = require("./utils/imageShortcode.js");
 const createDOMPurify = require("dompurify");
 const { JSDOM } = require("jsdom");
 
@@ -68,11 +67,6 @@ module.exports = function(eleventyConfig) {
         }
         return partners[year];
     });
-
-    // Image shorthand functions
-    //eleventyConfig.addNunjucksAsyncFilter("image", imageShortcode);
-    //eleventyConfig.addLiquidShortcode("image", imageShortcode); // optional if you use Liquid
-    //eleventyConfig.addJavaScriptFunction("image", imageShortcode); // optional for JS templates
 
     // Sanitize HTML 
     const windowForSanitize = new JSDOM("").window;
@@ -141,8 +135,7 @@ module.exports = function(eleventyConfig) {
      * - Files in src/css/kit/ and src/css/pages/ are written nowhere. They
      *   only reach the browser inside site.css.
      * - Everything else is copied as it is: the old stylesheets, until their
-     *   pages are rebuilt on the kit, and the stored prototype in
-     *   src/css/prototype/ (shown at /prototype/).
+     *   pages are rebuilt on the kit.
      */
     eleventyConfig.addTemplateFormats("css");
     eleventyConfig.addExtension("css", {

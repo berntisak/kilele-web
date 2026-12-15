@@ -130,7 +130,7 @@ ExtraExpanded.
 
 ### Role 2 — Condensed or ultra-heavy grotesques (wordmark)
 
-The existing mark (`src/assets/logos/kilele_logo_noYear.png`) is lowercase `kilele` in a very fat, near-monolinear
+The existing mark (`src/assets/general/logos/kilele_logo_noYear.png`) is lowercase `kilele` in a very fat, near-monolinear
 **geometric** grotesque: circular tittle, circular `e` bowls, angular `k` leg, under a sound-wave silhouette.
 "Related but sharper" therefore means: **keep the fatness, swap the geometric skeleton for a grotesque one** —
 flatter sides, tighter apertures, less circle.

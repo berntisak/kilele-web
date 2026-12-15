@@ -7,9 +7,8 @@ in a form that opens in Affinity, Inkscape and GIMP.
 
 ## Why these exist
 
-The marks that ship — `src/assets/logos/kilele-mark.prototype.svg` and
-`kilele-mark-reduced.prototype.svg` — are written for a browser, deliberately.
-Three things in them are what desktop editors choke on:
+The original browser-first prototype marks have been removed from the site.
+Three things in those marks made them difficult to open in desktop editors:
 
 1. **CSS custom properties.** `fill="var(--m-ink)"`, defined in an internal
    `<style>` block. This is what lets one file serve both the cream and the ink
@@ -55,7 +54,7 @@ says so if it cannot find it.
 
 One thing worth knowing if you ever re-set the type. The flat sources anchor the
 run at an explicit pen start, `x="33"`, rather than centring it with
-`text-anchor="middle"` the way the shipped files do. The two engines disagree
+`text-anchor="middle"` the way the original browser marks did. The two engines disagree
 about centring: CSS letter-spacing adds a space after *every* glyph including
 the last, and the browser counts that trailing `-6` in the advance it centres
 (594), while Pango, which Inkscape shapes with, does not (600). Centred, the
@@ -71,5 +70,5 @@ antialiasing — they do not thicken under 4× zoom.
 ## Still to do before this is a real logo asset
 
 Nothing here is hinted, kerned by hand, or trapped for print, and there is no
-monochrome or single-colour cut yet. `kilele-favicon.prototype.svg` is a
-separate, simplified drawing and is not generated from these.
+monochrome or single-colour cut yet. The prototype favicon was a separate,
+simplified drawing and was not generated from these.
