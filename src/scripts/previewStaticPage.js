@@ -77,21 +77,42 @@
       .replace(/"/g, "&quot;");
   }
 
+  // --- Section ids and the contents list (mirror the sectionIds and sections
+  // filters in .eleventy.js). The ids use a simple slug: the same as
+  // Eleventy's slugify for ordinary headings, but it drops accented letters.
+  function slug(text) {
+    return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  function addSectionIds(html) {
+    return html.replace(/<h2>(.*?)<\/h2>/g, function (match, text) {
+      return '<h2 id="' + slug(text.replace(/<[^>]+>/g, "")) + '">' + text + "</h2>";
+    });
+  }
+
+  function contentsList(html) {
+    var items = "";
+    html.replace(/<h2 id="(.*?)">(.*?)<\/h2>/g, function (match, id, text) {
+      items += '<li><a href="#' + id + '">' + text.replace(/<[^>]+>/g, "") + "</a></li>";
+    });
+    return items
+      ? '<nav class="static-page__contents" aria-label="Sections on this page"><ol>' + items + "</ol></nav>"
+      : "";
+  }
+
   // --- Render the page (mirrors src/pages/static.html) ---
-  // The title column is the <h1>; content holds only the Markdown body.
   function renderPage(page) {
-    var body = sanitize(renderMarkdown(page.content));
+    var body = addSectionIds(sanitize(renderMarkdown(page.content)));
     return (
-      '<div class="content__container">' +
-        '<div class="about__container">' +
-          '<div class="about__section">' +
-            '<div class="about__title static-title"><h1>' + escapeHtml(page.title) + "</h1></div>" +
-            '<div class="about__text static-content">' +
-              body +
-            "</div>" +
-          "</div>" +
-        "</div>" +
-      "</div>"
+      '<section class="section static-page">' +
+        '<header class="static-page__title-block">' +
+          '<a href="/"><img class="static-page__logo" src="/assets/2027/logos/kilele_logo_2027.svg"' +
+            ' alt="Kilele 27" width="1634" height="788"></a>' +
+          '<h1 class="static-page__title">' + escapeHtml(page.title) + "</h1>" +
+          contentsList(body) +
+        "</header>" +
+        '<div class="static-page__body content content--piped">' + body + "</div>" +
+      "</section>"
     );
   }
 

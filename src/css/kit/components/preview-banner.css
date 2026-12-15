@@ -1,0 +1,25 @@
+/*
+ * Preview banner: the strip on the CMS preview pages that says whether the
+ * post or page is a draft or already published. The preview scripts add
+ * one of the modifiers once they know.
+ */
+
+.preview-banner {
+    padding: var(--space-2) var(--space-4);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--text-2);
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.preview-banner--draft {
+    background: var(--status-upcoming);
+    color: var(--ink);
+}
+
+.preview-banner--public {
+    background: var(--status-now);
+    color: var(--cream);
+}

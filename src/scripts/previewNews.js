@@ -107,91 +107,72 @@
 
   // --- View renderers (mirror the live templates) ---
 
+  // --- Full article (mirrors src/news/[slug].html) ---
+  // The preview can't know the post's number or its neighbours, so the
+  // number reads "Preview" and the Newer/Older pager is left out.
   function renderFull(post) {
     var photo = resolvePhoto(post.image_path);
-    var tagHtml = tagsArray(post)
-      .map(function (t) { return '<a href="#" class="tag" data-no-swup>' + escapeHtml(t.name) + "</a>"; })
-      .join("");
     var body = sanitize(renderMarkdown(post.content));
+    var words = ((post.content || "").match(/\w+/g) || []).length;
+    var minutes = Math.ceil(words / 230);
+    var date = (post.publish_date || "").slice(0, 10);
     return (
-      '<article class="content__container">' +
-        '<div class="news__section news__section-content active">' +
-          '<div class="news__section-header">' +
-            "<h3>" + escapeHtml(formatDate(post.publish_date)) + "</h3>" +
-            "<div>" + tagHtml + "</div>" +
+      '<article class="news-article">' +
+        (photo ? '<img class="news-article__photo" src="' + escapeHtml(photo) + '" alt="">' : "") +
+        '<header class="section news-article__band" data-ground="ink">' +
+          '<p class="meta">Preview · <time datetime="' + escapeHtml(post.publish_date) + '">' +
+            escapeHtml(date) + "</time> · " + (minutes || 1) + " min</p>" +
+          '<h1 class="news-article__title">' + escapeHtml(post.title) + "</h1>" +
+        "</header>" +
+        '<div class="pipe news-article__main"></div>' +
+        '<div class="section news-article__body">' +
+          '<div class="pipe pipe--vertical news-article__downcomer"><span class="pipe__collar"></span></div>' +
+          '<div class="news-article__column">' +
+            '<div class="content">' + body + "</div>" +
+            '<p class="news-article__end meta">End of preview. ' + words + " words.</p>" +
           "</div>" +
-          '<div class="news__section-title">' + escapeHtml(post.title) + "</div>" +
-          '<div class="news-post-image">' +
-            (photo ? '<img src="' + photo + '" alt="' + escapeHtml(post.title) + '" />' : "") +
-          "</div>" +
-          '<div class="news__section-text">' + body + "</div>" +
+          '<div class="pipe news-article__return"><span class="pipe__collar"></span><span class="pipe__valve"></span></div>' +
         "</div>" +
       "</article>"
     );
   }
 
+  // --- List card (mirrors a card in src/news/news.html) ---
+  // The grid's columns are scoped to .page--news, so the card view borrows
+  // that page class, and the card sits in the grid as it would in the list.
   function renderCard(post) {
     var photo = resolvePhoto(post.image_path);
-    var tagHtml = tagsArray(post)
-      .slice(0, 2)
-      .map(function (t) { return '<span class="small-tag">' + escapeHtml(t.name) + "</span>"; })
-      .join("");
+    var date = (post.publish_date || "").slice(0, 10);
+    document.getElementById("swup").className = "page page--news";
     return (
-      '<div class="content__container">' +
-        '<div class="news-grid">' +
-          '<a href="#" class="news-card-link" data-no-swup>' +
-            '<div class="news-card">' +
+      '<section class="section news-list">' +
+        '<ol class="news-list__grid" role="list"><li>' +
+          '<a class="card" href="#">' +
+            '<div class="card__frame">' +
               (photo
-                ? '<div class="news-card-image"><img src="' + photo + '" alt="' + escapeHtml(post.title) + '" width="400" height="400" /></div>'
-                : "") +
-              '<div class="news-card-content">' +
-                '<div class="news-card-date-tag">' +
-                  escapeHtml(formatDate(post.publish_date)) +
-                  '<div class="tags">' + tagHtml + "</div>" +
-                "</div>" +
-                '<div class="news-card-title">' + escapeHtml(post.title) + "</div>" +
-                '<div class="news-card-text">' + escapeHtml(post.excerpt) + "</div>" +
-              "</div>" +
+                ? '<img class="card__photo" src="' + escapeHtml(photo) + '" alt="">'
+                : '<div class="card__photo"></div>') +
+              '<span class="card__number" aria-hidden="true">000</span>' +
+            "</div>" +
+            '<div class="card__panel">' +
+              '<p class="meta">Preview · Filed <time datetime="' + escapeHtml(post.publish_date) + '">' +
+                escapeHtml(date) + "</time></p>" +
+              '<h2 class="card__title">' + escapeHtml(post.title) + "</h2>" +
             "</div>" +
           "</a>" +
-        "</div>" +
-      "</div>"
+        "</li></ol>" +
+      "</section>"
     );
   }
 
-  function renderHero(post) {
-    var photo = resolvePhoto(post.image_path);
-    if (post.hero_video) {
-      return (
-        '<div class="hero__wrapper"><div class="content__container">' +
-          '<div class="hero__video-section"><a href="#" data-no-swup>' +
-            '<div class="hero__section-video">' +
-              '<iframe src="' + escapeHtml(post.video_url) + '" title="Hero video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
-            "</div>" +
-          "</a></div>" +
-        "</div></div>"
-      );
-    }
-    var heroText = sanitize(renderMarkdown(post.hero_text));
+  // --- Hero (no counterpart in the new design yet) ---
+  // The new site has no news hero, and the news lists leave hero posts out,
+  // so this view says so instead of showing a look the site doesn't have.
+  function renderHero() {
     return (
-      '<div class="hero__wrapper"><div class="content__container">' +
-        '<div class="hero__carousel">' +
-          '<div class="hero__section active">' +
-            '<a href="#" data-no-swup>' +
-              '<div class="hero__section-content">' +
-                '<div class="hero__section-image">' +
-                  (photo ? '<img src="' + photo + '" alt="' + escapeHtml(post.title) + '">' : "") +
-                "</div>" +
-                '<div class="hero__section-text">' +
-                  '<div class="hero__title_text">' + escapeHtml(post.title) + "</div>" +
-                  '<span class="hero__info_shout">' + escapeHtml(post.sub_title) + "</span>" +
-                  '<div class="hero__info_text">' + heroText + "</div>" +
-                "</div>" +
-              "</div>" +
-            "</a>" +
-          "</div>" +
-        "</div>" +
-      "</div></div>"
+      '<section class="section">' +
+        '<p class="meta">The new site has no hero view for news yet. Use Full article or List card.</p>' +
+      "</section>"
     );
   }
 
