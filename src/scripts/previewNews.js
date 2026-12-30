@@ -1,7 +1,8 @@
 // previewNews.js
 // Client-side renderer for the news preview page (src/news/preview.html).
-// Fetches a single news_posts row by id and renders it exactly like the live
-// site would, in one of three views: full | card | hero.
+// Fetches a single news_posts row — by id, or by id + preview token for a
+// draft — and renders it exactly like the live site would, in one of three
+// views: full | card | hero.
 //
 // IMPORTANT — keep in sync (no bundler here, so logic is intentionally duplicated):
 //   • renderMarkdown() / sanitize() must match the `markdown` + `sanitize`
@@ -21,6 +22,7 @@
   var params = new URLSearchParams(window.location.search);
   var id = params.get("id");
   var view = params.get("view") || "full";
+  var token = params.get("token");
 
   var banner = document.getElementById("preview-banner");
 
@@ -178,27 +180,65 @@
 
   var RENDERERS = { full: renderFull, card: renderCard, hero: renderHero };
 
-  // --- Fetch the single row by id, then render the requested view ---
-  var fetchUrl =
-    SUPABASE_URL +
-    "/rest/v1/news_posts?id=eq." + encodeURIComponent(id) +
-    "&select=*,news_post_tags(tag_id,tags(id,name))";
+  // --- Fetch the post, then render the requested view ---
+  //
+  // Two paths, because #232 closed anon's read of unpublished rows: the anon
+  // key only ever sees `public = true` posts, so a draft fetched straight from
+  // the table comes back empty and reads as "deleted".
+  //
+  //   • Token in the URL (the CMS always puts one there) goes to the
+  //     news_post_preview RPC, which is SECURITY DEFINER and returns the post
+  //     for a matching id + token whether or not it is public. It builds
+  //     `news_post_tags` into the same shape the table read asks for, so the
+  //     renderers need no second request — and must not make one, because
+  //     news_post_tags' policy delegates to news_posts, putting a draft's tags
+  //     as far out of anon's reach as the draft itself.
+  //   • No token keeps the old table read, so a link without one still
+  //     previews a published post exactly as it did before.
 
-  fetch(fetchUrl, {
-    headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY },
-  })
-    .then(function (res) {
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.json();
-    })
-    .then(function (rows) {
-      if (!rows || rows.length === 0) {
-        showMessage("Preview not found — the post may have been deleted.");
+  function readJson(res) {
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }
+
+  function fetchByToken() {
+    return fetch(SUPABASE_URL + "/rest/v1/rpc/news_post_preview", {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: "Bearer " + SUPABASE_ANON_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ p_id: id, p_token: token }),
+      // Returns jsonb, so the body is the post object itself — not a one-row
+      // array — and a bare `null` when the pair does not match.
+    }).then(readJson);
+  }
+
+  function fetchPublic() {
+    return fetch(
+      SUPABASE_URL +
+        "/rest/v1/news_posts?id=eq." + encodeURIComponent(id) +
+        "&select=*,news_post_tags(tag_id,tags(id,name))",
+      { headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY } }
+    )
+      .then(readJson)
+      .then(function (rows) { return rows && rows.length ? rows[0] : null; });
+  }
+
+  (token ? fetchByToken() : fetchPublic())
+    .then(function (post) {
+      if (!post) {
+        showMessage(
+          token
+            ? "Preview not found — the preview link may be wrong, or the post may have been deleted."
+            : "Preview not found — the post may have been deleted."
+        );
         return;
       }
-      showStatus(rows[0].public === true);
+      showStatus(post.public === true);
       var renderer = RENDERERS[view] || renderFull;
-      root.innerHTML = renderer(rows[0]);
+      root.innerHTML = renderer(post);
     })
     .catch(function (err) {
       showMessage("Could not load preview: " + (err && err.message ? err.message : "network error"));
